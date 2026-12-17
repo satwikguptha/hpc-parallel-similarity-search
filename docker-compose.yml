@@ -1,0 +1,12 @@
+services:
+  aflow-hpc-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: aflow_hpc_container
+    ports:
+      - "8501:8501"
+    environment:
+      - OMP_NUM_THREADS=2
+    volumes:
+      - ./artifacts:/app/artifacts
